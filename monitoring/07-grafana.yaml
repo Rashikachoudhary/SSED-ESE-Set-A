@@ -40,6 +40,9 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 5
           volumeMounts:
+            - name: alerting
+              mountPath: /etc/grafana/provisioning/alerting
+              readOnly: true
             - name: datasources
               mountPath: /etc/grafana/provisioning/datasources
               readOnly: true
@@ -52,6 +55,9 @@ spec:
             - name: data
               mountPath: /var/lib/grafana
       volumes:
+        - name: alerting
+          configMap:
+            name: grafana-alerting
         - name: datasources
           configMap:
             name: grafana-datasources
